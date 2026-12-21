@@ -1,0 +1,32 @@
+<main class="page">
+  <section class="card">
+    <h1>Заметки</h1>
+
+    <form class="form" (ngSubmit)="add()">
+      <input
+        name="text"
+        [(ngModel)]="text"
+        placeholder="Текст заметки"
+        maxlength="1000"
+        autocomplete="off"
+      />
+      <button type="submit">Добавить</button>
+    </form>
+
+    @if (notes().length === 0) {
+      <p class="empty">Заметок пока нет</p>
+    } @else {
+      <ul class="list">
+        @for (note of notes(); track note.id) {
+          <li class="item">
+            <div>
+              <div class="text">{{ note.text }}</div>
+              <div class="date">{{ note.createdAt | date: 'dd.MM.yyyy HH:mm' }}</div>
+            </div>
+            <button type="button" class="remove" (click)="remove(note.id)">Удалить</button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>
